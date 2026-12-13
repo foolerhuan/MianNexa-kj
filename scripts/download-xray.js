@@ -71,7 +71,7 @@ async function main() {
   if (!m) throw new Error('checksum not found in dgst');
   const hash = crypto.createHash('sha256').update(zip).digest('hex');
   if (hash.toLowerCase() !== m[1].toLowerCase()) throw new Error('xray zip sha256 mismatch');
-  const files = extractZip(zip, ['xray', 'geoip.dat', 'geosite.dat']);
+  const files = extractZip(zip, ['xray']);
   if (!files.xray) throw new Error('xray binary not found in zip');
   fs.mkdirSync(BIN_DIR, { recursive: true });
   for (const [name, data] of Object.entries(files)) {
