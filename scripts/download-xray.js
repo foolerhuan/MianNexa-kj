@@ -30,7 +30,7 @@ function get(url, redirects = 5) {
   });
 }
 
-// 最小 zip 解压:只提取 xray 和 geo 数据文件
+// 最小 zip 解压:只提取 xray 二进制文件
 function extractZip(buf, wanted) {
   let eocd = -1;
   for (let i = buf.length - 22; i >= 0; i--) {
